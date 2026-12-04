@@ -204,7 +204,8 @@ function render(){
   if(now<START){$("sT").textContent=dur(START-now);$("sTL").textContent="para a partida"}
   else if(m.finished){$("sT").textContent=dur(state.passes.finish-START);$("sTL").textContent="tempo final"}
   else{$("sT").textContent=dur(now-START);$("sTL").textContent="em prova"}
-  if(next&&!m.finished){const e=m.eta(next);$("sNext").textContent=e?fmt(e,"Europe/Lisbon"):"–";$("sNextL").textContent=next.n+" (prev.)"}
+  if(now<START){$("sNext").textContent=fmt(START,"Europe/Lisbon");$("sNextL").textContent="Partida"}
+  else if(next&&!m.finished){const e=m.eta(next);$("sNext").textContent=e?fmt(e,"Europe/Lisbon"):"–";$("sNextL").textContent=next.n+" (prev.)"}
   else{$("sNext").textContent="Meta";$("sNextL").textContent=m.finished?"terminou!":"–"}
   let msg;
   if(now<START)msg=`Partida às <strong>21:00 dos Açores</strong> (22:00 em Lisboa), sexta 4 dez, na Vila do Nordeste.`;
@@ -214,7 +215,7 @@ function render(){
   $("msg").innerHTML=msg;
   $("note").textContent=state.note||"";
   $("cps").innerHTML=CPS.map(c=>{const t=c.id==="start"?START:m.eta(c),real=c.id==="start"||!!state.passes[c.id];
-    const cls=real&&(c.id!=="start"||now>=START)?"done":(next&&c.id===next.id?"now":"");
+    const cls=now<START?(c.id==="start"?"now":""):(real?"done":(next&&c.id===next.id?"now":""));
     const tt=t?`<span class="t${real?"":" est"}">${real?"":"~"}${fmt(t,"Europe/Lisbon")} <small>${day(t)}</small></span>`:`<span class="t est">–</span>`;
     const split=real&&c.id!=="start"?` · ${dur(t-START)} de prova`:"";
     return`<li class="${cls}"><div class="row"><span><span class="cp">${esc(c.n)}</span> <span class="km">${String(c.km).replace(".",",")} km</span></span>${tt}</div><div class="sub">${esc(c.s)}${split}</div></li>`}).join("");
