@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luís no EPIC 100K</title>
+<meta name="description" content="Acompanha o Luís Charola (#143) no EPIC 100K, São Miguel, Açores.">
+<meta property="og:title" content="Luís Charola #143 no EPIC 100K">
+<meta property="og:description" content="Mapa, postos e posição estimada ao longo dos 102,6 km.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0f1513;--panel:#17201d;--line:#2a3833;--ink:#eef3ef;--mute:#9db0a7;--leaf:#7fd1a3;--lava:#ff6a2b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Barlow Condensed",system-ui,sans-serif;font-weight:700;line-height:1.05}
+a{color:var(--leaf)}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(4vw,14px);padding-right:max(4vw,14px)}
+button,select,input{font:inherit;font-size:16px}
+:focus-visible{outline:2px solid var(--lava);outline-offset:2px}
+.top{padding-top:18px;padding-bottom:10px}
+.top small{color:var(--mute);font-size:14px}
+.top h1{font-size:clamp(32px,8vw,46px);margin:2px 0 4px}
+.bib{display:inline-block;background:var(--lava);color:#160a04;border-radius:6px;padding:0 8px;font-size:.75em;vertical-align:.12em}
+.stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 4px}
+.stat div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.stat b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:clamp(24px,7vw,34px);line-height:1.05;white-space:nowrap}
+.stat span{color:var(--mute);font-size:13px}
+.msg{margin:8px 0 0;color:var(--mute);font-size:15px}
+.msg strong{color:var(--ink)}
+.note{margin-top:8px;background:#1f2a1f;border-left:3px solid var(--leaf);padding:8px 10px;border-radius:6px;font-size:15px}
+.note:empty{display:none}
+#map{height:min(62vh,520px);border-radius:14px;border:1px solid var(--line);margin-top:8px;background:#0b1d24}
+.leaflet-container{font:13px "Source Sans 3",sans-serif}
+.cpm{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 15px "Barlow Condensed",sans-serif;background:#0f1513;color:#eef3ef;border:2.5px solid #eef3ef;box-shadow:0 1px 4px #0008}
+.cpm.done{background:var(--lava);border-color:var(--lava);color:#160a04}
+.rm{position:relative;width:24px;height:24px}
+.rm i{position:absolute;inset:0;border-radius:50%;background:var(--lava);border:4px solid #fff;box-shadow:0 1px 6px #000a}
+.rm b{position:absolute;inset:0;border-radius:50%;background:var(--lava);animation:pulse 1.8s ease-out infinite}
+@keyframes pulse{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(3.4)}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);padding:8px 2px 0}
+.legend i{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;background:var(--panel);border:1px solid var(--line);color:var(--ink);text-decoration:none;cursor:pointer}
+.btn.hot{background:var(--lava);border-color:var(--lava);color:#160a04;font-weight:600}
+h2{font-size:26px;margin:26px 0 8px}
+.prof{position:relative;height:150px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.prof svg{position:absolute;inset:0;width:100%;height:100%}
+.cps{list-style:none;padding:0;border-left:2px solid var(--line);margin:0 0 0 12px}
+.cps li{position:relative;padding:8px 0 12px 22px}
+.cps li::before{content:"";position:absolute;left:-8px;top:13px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid #5d7a6f}
+.cps li.done::before{background:var(--lava);border-color:var(--lava)}
+.cps li.now::before{border-color:var(--lava);box-shadow:0 0 0 4px #ff6a2b44}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.cp{font-family:"Barlow Condensed",sans-serif;font-size:21px;font-weight:600}
+.km{color:var(--mute);white-space:nowrap}
+.t{font-family:"Barlow Condensed",sans-serif;font-size:21px;white-space:nowrap;text-align:right}
+.t.est{color:var(--mute);font-weight:500}
+.sub{color:var(--mute);font-size:14px}
+.del{background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;min-height:32px;padding:0}
+details.form{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0 40px}
+details.form summary{cursor:pointer;font-weight:600;min-height:28px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.form label{display:block;font-size:14px;color:var(--mute)}
+.form select,.form input{width:100%;min-height:44px;margin-top:4px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:0 10px}
+.full{grid-column:1/-1}
+.fmsg{font-size:14px;color:var(--mute);margin:10px 0 0}
+@media(max-width:420px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <small>EPIC Trail Run Azores 2026 · São Miguel</small>
+  <h1>Luís Charola <span class="bib">#143</span><br>EPIC 100K</h1>
+  <div class="stat">
+    <div><b id="sKm">0 km</b><span id="sKmL">de 102,6 km</span></div>
+    <div><b id="sT">–</b><span id="sTL">em prova</span></div>
+    <div><b id="sNext">–</b><span id="sNextL">próximo posto</span></div>
+  </div>
+  <p class="msg" id="msg">A carregar…</p>
+  <div class="note" id="note"></div>
+</header>
+
+<section class="wrap">
+  <div id="map" aria-label="Mapa do percurso EPIC 100K"></div>
+  <div class="legend"><span><i style="background:var(--lava)"></i>já feito</span><span><i style="background:#1d3b31"></i>por fazer</span><span>● posição estimada pelo ritmo previsto · a real está no GPS em direto</span></div>
+  <div class="links">
+    <a class="btn hot" href="https://map.stopandgo.pro/m/epic-trail-run-azores-2026-sg1957" target="_blank" rel="noopener">GPS em direto (oficial)</a>
+    <a class="btn" href="https://resultados.stopandgo.pro/1957" target="_blank" rel="noopener">Resultados oficiais</a>
+    <a class="btn" id="gmaps" href="https://www.google.com/maps" target="_blank" rel="noopener">Abrir no Google Maps</a>
+    <button class="btn" id="center" type="button">Centrar no Luís</button>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>Perfil</h2>
+  <div class="prof"><svg id="prof" aria-label="Perfil de altimetria"></svg></div>
+</section>
+
+<section class="wrap">
+  <h2>Postos de controlo</h2>
+  <ol class="cps" id="cps"></ol>
+  <p class="sub">Horas em hora de Lisboa (Açores = Lisboa − 1 h). Horas previstas para um ritmo de 20 h até à meta; confirma no GPS em direto e nos resultados oficiais.</p>
+</section>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+{
+const ROUTE=[[37.8323,-25.1467,143],[37.8333,-25.1477,140],[37.8353,-25.1482,149],[37.8373,-25.148,143],[37.8388,-25.1477,132],[37.8408,-25.148,121],[37.8421,-25.1479,83],[37.8436,-25.1465,42],[37.844,-25.1471,12],[37.8447,-25.1477,33],[37.8441,-25.1491,95],[37.8456,-25.1505,96],[37.8467,-25.1508,82],[37.8482,-25.1491,71],[37.8496,-25.1492,37],[37.85,-25.1505,49],[37.85,-25.1528,66],[37.8498,-25.1548,84],[37.849,-25.1571,98],[37.8487,-25.1587,113],[37.8488,-25.1601,110],[37.8476,-25.1607,111],[37.8485,-25.162,145],[37.8477,-25.164,151],[37.8471,-25.1661,169],[37.848,-25.1684,177],[37.849,-25.1704,191],[37.85,-25.1724,190],[37.8502,-25.1748,201],[37.8506,-25.1773,218],[37.8508,-25.1797,207],[37.8514,-25.1815,181],[37.8522,-25.1826,173],[37.8529,-25.1845,169],[37.8546,-25.1855,169],[37.8562,-25.186,155],[37.8554,-25.1878,167],[37.8533,-25.1873,190],[37.8513,-25.1874,203],[37.8497,-25.1887,214],[37.8484,-25.1904,220],[37.8483,-25.1915,222],[37.849,-25.1931,227],[37.8495,-25.1952,221],[37.8496,-25.1976,209],[37.8483,-25.1977,234],[37.8464,-25.1981,259],[37.8449,-25.1982,267],[37.8429,-25.1979,297],[37.8409,-25.1984,349],[37.8392,-25.1997,411],[37.8374,-25.1999,459],[37.8354,-25.2,488],[37.8337,-25.2004,489],[37.8322,-25.201,500],[37.8306,-25.2017,509],[37.8291,-25.2029,509],[37.828,-25.2045,513],[37.8294,-25.2042,504],[37.8311,-25.2039,497],[37.8327,-25.2041,487],[37.8342,-25.2048,479],[37.8358,-25.2056,458],[37.8346,-25.2063,473],[37.8328,-25.2064,503],[37.831,-25.2069,527],[37.8293,-25.2073,545],[37.8274,-25.2077,573],[37.8263,-25.2085,586],[37.828,-25.209,574],[37.8298,-25.2092,544],[37.8316,-25.2095,537],[37.8334,-25.2099,503],[37.8343,-25.211,472],[37.8325,-25.2111,487],[37.8307,-25.2109,499],[37.829,-25.2103,527],[37.8301,-25.2122,531],[37.8285,-25.2125,558],[37.8296,-25.2142,552],[37.8293,-25.2155,530],[37.828,-25.2167,564],[37.8294,-25.2168,528],[37.8314,-25.2168,497],[37.8334,-25.2171,474],[37.8343,-25.2177,467],[37.8329,-25.2185,506],[37.8311,-25.2185,539],[37.8294,-25.2188,569],[37.8277,-25.2191,556],[37.8258,-25.2192,557],[37.824,-25.2196,568],[37.8221,-25.2198,574],[37.8201,-25.219,603],[37.8182,-25.2188,625],[37.819,-25.22,638],[37.8208,-25.2216,629],[37.8216,-25.2233,658],[37.8233,-25.2245,647],[37.822,-25.2259,665],[37.8205,-25.2268,673],[37.8193,-25.228,676],[37.8177,-25.2273,664],[37.8157,-25.2262,672],[37.815,-25.2267,687],[37.815,-25.2285,702],[37.8158,-25.2307,690],[37.8169,-25.2324,670],[37.8186,-25.2324,638],[37.8205,-25.2329,635],[37.8224,-25.2332,617],[37.8243,-25.2332,597],[37.8261,-25.2328,567],[37.828,-25.2333,536],[37.8297,-25.2329,511],[37.8318,-25.2326,484],[37.8335,-25.2315,455],[37.8354,-25.2313,427],[37.8366,-25.2327,407],[37.8384,-25.2322,379],[37.84,-25.2339,358],[37.8412,-25.2359,341],[37.8424,-25.2347,318],[37.843,-25.2364,302],[37.843,-25.2347,298],[37.8438,-25.2331,296],[37.8455,-25.2338,280],[37.8466,-25.2356,266],[37.8483,-25.237,251],[37.8502,-25.2381,236],[37.852,-25.2388,208],[37.8509,-25.2401,181],[37.852,-25.2408,148],[37.8527,-25.2421,82],[37.8535,-25.243,27],[37.8538,-25.2442,46],[37.8531,-25.245,159],[37.8515,-25.2454,199],[37.8511,-25.2476,200],[37.8525,-25.2491,168],[37.8533,-25.2512,157],[37.8535,-25.2525,130],[37.8543,-25.2549,156],[37.8544,-25.2573,145],[37.8546,-25.259,105],[37.8558,-25.2592,99],[37.8573,-25.2601,127],[37.8582,-25.2623,141],[37.8586,-25.2642,154],[37.8579,-25.2664,140],[37.8574,-25.2687,135],[37.858,-25.2708,114],[37.8584,-25.2722,48],[37.8585,-25.2735,2],[37.8582,-25.2745,51],[37.8578,-25.2752,113],[37.8591,-25.2767,103],[37.8581,-25.2779,103],[37.8569,-25.2784,89],[37.8558,-25.2793,112],[37.8553,-25.2801,130],[37.855,-25.2828,145],[37.8536,-25.2841,154],[37.8536,-25.2851,144],[37.8546,-25.2867,130],[37.8551,-25.2878,78],[37.8541,-25.2888,56],[37.8527,-25.2889,78],[37.8529,-25.2899,86],[37.8521,-25.2904,136],[37.8503,-25.2905,158],[37.849,-25.2919,183],[37.8498,-25.2931,178],[37.8498,-25.2948,147],[37.8513,-25.294,122],[37.8527,-25.2945,95],[37.8535,-25.2957,43],[37.8541,-25.2966,39],[37.8524,-25.2961,76],[37.8536,-25.2975,122],[37.8519,-25.2972,150],[37.8503,-25.2978,161],[37.8507,-25.299,180],[37.8498,-25.3003,195],[37.8481,-25.3007,219],[37.8492,-25.3017,195],[37.8481,-25.3034,172],[37.8467,-25.3046,148],[37.8449,-25.3049,145],[37.8451,-25.3056,142],[37.8469,-25.3061,139],[37.8486,-25.3056,148],[37.8498,-25.3072,160],[37.8495,-25.3055,121],[37.8502,-25.3056,107],[37.8514,-25.3065,86],[37.8514,-25.3071,128],[37.8522,-25.3083,141],[37.8537,-25.3095,124],[37.8553,-25.3094,90],[37.8563,-25.3088,49],[37.8579,-25.3093,83],[37.8586,-25.3115,93],[37.8591,-25.3137,85],[37.8596,-25.3151,66],[37.8611,-25.3147,16],[37.8612,-25.3161,38],[37.8619,-25.317,78],[37.8608,-25.319,85],[37.8604,-25.3208,88],[37.8606,-25.3231,73],[37.8587,-25.324,63],[37.857,-25.3248,90],[37.8559,-25.3245,127],[37.8542,-25.3247,140],[37.8533,-25.3261,137],[37.8521,-25.3273,154],[37.851,-25.329,152],[37.8514,-25.3313,157],[37.8498,-25.3327,165],[37.8485,-25.3346,163],[37.8482,-25.3374,166],[37.8474,-25.3387,158],[37.8468,-25.3406,153],[37.8456,-25.3426,157],[37.8444,-25.3445,163],[37.8452,-25.3466,159],[37.8447,-25.3488,157],[37.8438,-25.3496,137],[37.8428,-25.3514,154],[37.844,-25.353,131],[37.8447,-25.3545,65],[37.8434,-25.3551,31],[37.8417,-25.3543,58],[37.8427,-25.356,73],[37.8419,-25.3574,107],[37.8403,-25.3586,121],[37.8396,-25.3603,105],[37.8395,-25.3615,55],[37.8387,-25.3619,102],[37.8388,-25.3633,75],[37.8389,-25.3645,42],[37.8391,-25.366,13],[37.8383,-25.3673,42],[37.8372,-25.369,62],[37.8377,-25.3709,53],[37.8371,-25.3723,58],[37.8359,-25.3744,67],[37.8355,-25.3765,59],[37.8346,-25.3786,64],[37.8349,-25.38,12],[37.8339,-25.3818,16],[37.833,-25.3841,14],[37.8331,-25.3863,10],[37.8332,-25.3886,21],[37.833,-25.3909,28],[37.8327,-25.392,30],[37.8312,-25.392,37],[37.8297,-25.3917,46],[37.8293,-25.3942,54],[37.8291,-25.3968,67],[37.8277,-25.3984,97],[37.8271,-25.4005,98],[37.8252,-25.4001,121],[37.8235,-25.401,143],[37.8215,-25.4011,168],[37.8208,-25.4025,178],[37.8199,-25.4029,198],[37.8184,-25.4028,207],[37.8168,-25.4031,210],[37.8151,-25.4033,233],[37.8141,-25.4047,259],[37.8123,-25.4045,283],[37.8106,-25.4039,314],[37.8094,-25.4026,366],[37.8079,-25.4012,394],[37.8069,-25.4005,403],[37.8062,-25.3989,406],[37.8047,-25.3996,431],[37.804,-25.4016,451],[37.8021,-25.4013,495],[37.801,-25.4026,511],[37.799,-25.402,542],[37.7975,-25.4007,557],[37.7962,-25.4018,572],[37.7951,-25.4037,565],[37.7931,-25.405,596],[37.7913,-25.4059,614],[37.7918,-25.4082,611],[37.792,-25.4104,610],[37.7934,-25.4117,621],[37.7938,-25.4124,647],[37.7921,-25.4128,687],[37.7904,-25.4119,707],[37.7883,-25.4113,734],[37.7872,-25.4127,735],[37.7873,-25.4138,761],[37.7878,-25.4152,780],[37.787,-25.4175,764],[37.7869,-25.4201,766],[37.7874,-25.4226,768],[37.7876,-25.4248,768],[37.7865,-25.4265,765],[37.785,-25.427,763],[37.7839,-25.4276,762],[37.7833,-25.4299,780],[37.7833,-25.4317,799],[37.783,-25.4331,832],[37.7831,-25.4358,868],[37.7819,-25.434,876],[37.7812,-25.436,874],[37.7804,-25.4375,816],[37.7822,-25.4383,808],[37.784,-25.4381,807],[37.7851,-25.4391,788],[37.7859,-25.4417,796],[37.7873,-25.4432,804],[37.7846,-25.4487,815],[37.7838,-25.451,830],[37.7828,-25.4532,834],[37.7845,-25.4553,802],[37.7863,-25.4562,773],[37.7859,-25.4595,736],[37.7864,-25.4622,712],[37.7875,-25.4637,696],[37.7863,-25.4646,674],[37.7877,-25.4656,656],[37.7882,-25.4678,615],[37.7889,-25.4702,596],[37.7884,-25.4725,560],[37.7885,-25.4739,538],[37.7887,-25.4745,522],[37.787,-25.4762,484],[37.7867,-25.4767,469],[37.7878,-25.4783,442],[37.7896,-25.4786,417],[37.7908,-25.4804,388],[37.7913,-25.4827,356],[37.7936,-25.4845,315],[37.7939,-25.4867,301],[37.795,-25.4893,279],[37.796,-25.4911,269],[37.7951,-25.4908,254],[37.7951,-25.4917,219],[37.7957,-25.4932,214],[37.7949,-25.4943,223],[37.7956,-25.4956,171],[37.7964,-25.4973,197],[37.796,-25.4979,226],[37.7968,-25.4999,216],[37.7981,-25.5012,187],[37.7983,-25.5015,199],[37.7964,-25.5022,211],[37.7942,-25.5016,227],[37.7924,-25.5016,239],[37.7906,-25.5024,257],[37.7903,-25.5016,272],[37.7892,-25.5004,289],[37.7874,-25.4997,309],[37.7855,-25.5011,316],[37.7848,-25.5007,346],[37.7859,-25.4992,365],[37.7842,-25.5,395],[37.7828,-25.499,411],[37.7838,-25.499,421],[37.7814,-25.4979,449],[37.7817,-25.4962,482],[37.7818,-25.4952,489],[37.7808,-25.4945,498],[37.7788,-25.4938,531],[37.7776,-25.4923,523],[37.7778,-25.4911,550],[37.7767,-25.4908,597],[37.7755,-25.4892,632],[37.7737,-25.489,669],[37.7721,-25.4883,697],[37.7704,-25.4877,705],[37.7692,-25.489,708],[37.7694,-25.4914,726],[37.7697,-25.4936,754],[37.769,-25.4958,785],[37.7672,-25.4961,808],[37.7654,-25.4962,866],[37.7638,-25.4951,892],[37.7624,-25.4939,915],[37.7606,-25.4915,941],[37.7587,-25.4915,917],[37.7567,-25.4911,892],[37.7548,-25.4912,902],[37.7531,-25.4915,901],[37.7512,-25.4916,878],[37.7491,-25.4918,828],[37.7475,-25.4931,772],[37.7459,-25.4942,757],[37.7441,-25.4951,717],[37.7432,-25.4943,669],[37.7425,-25.494,636],[37.7419,-25.4961,616],[37.7402,-25.4977,574],[37.7386,-25.4991,548],[37.7377,-25.5011,523],[37.7369,-25.5029,484],[37.7359,-25.504,436],[37.7357,-25.5019,465],[37.7358,-25.4993,451],[37.7363,-25.4978,463],[37.738,-25.4969,481],[37.7397,-25.4957,485],[37.7392,-25.4938,458],[37.7402,-25.4911,486],[37.7391,-25.4893,465],[37.7414,-25.4898,473],[37.7416,-25.4888,486],[37.7411,-25.4865,475],[37.7395,-25.4852,425],[37.7379,-25.4852,394],[37.7359,-25.4842,355],[37.7342,-25.4833,322],[37.7331,-25.4812,295],[37.7313,-25.4803,268],[37.7298,-25.4791,250],[37.7278,-25.4805,215],[37.7262,-25.4811,193],[37.7245,-25.4817,172],[37.7229,-25.4808,147],[37.7216,-25.4795,129],[37.7195,-25.4811,44],[37.7185,-25.4809,8],[37.717,-25.4788,10],[37.7176,-25.4764,26],[37.717,-25.4733,9],[37.7161,-25.4715,3],[37.7147,-25.4701,7],[37.7144,-25.4688,12],[37.7156,-25.469,23],[37.7169,-25.4681,53],[37.7181,-25.4668,49],[37.7197,-25.4665,79],[37.7213,-25.4666,92],[37.7229,-25.467,110],[37.7246,-25.4679,125],[37.7263,-25.4686,129],[37.728,-25.4687,147],[37.7292,-25.4679,167],[37.7308,-25.4684,184],[37.7317,-25.4694,199],[37.7326,-25.4689,203],[37.7314,-25.4669,229],[37.7324,-25.466,241],[37.7325,-25.464,219],[37.7313,-25.4632,220],[37.7304,-25.4612,216],[37.7301,-25.4591,238],[37.7304,-25.4568,230],[37.7313,-25.4549,226],[37.7315,-25.4539,216],[37.7296,-25.4533,208],[37.7277,-25.4537,181],[37.7266,-25.4519,157],[37.7251,-25.4505,136],[37.7239,-25.4488,121],[37.7221,-25.4482,104],[37.7209,-25.446,110],[37.7205,-25.4435,80],[37.7209,-25.4425,70],[37.7189,-25.4425,50],[37.717,-25.4424,40],[37.7165,-25.4401,37],[37.7167,-25.4404,45]];
+const CPS=[
+ {id:"start",n:"Partida",km:0,ll:[37.8323,-25.1467],s:"Vila do Nordeste"},
+ {id:"PAC14",n:"PAC14",km:18.3,ll:[37.83456,-25.21748],s:"Abastecimento · zona de público"},
+ {id:"PAC15GZ",n:"PAC15GZ",km:30.9,ll:[37.85457,-25.2565],s:"Refeição quente · assistência · público"},
+ {id:"PAC16",n:"PAC16",km:39.7,ll:[37.8481,-25.30043],s:"Abastecimento · zona de público"},
+ {id:"BV02",n:"BV02 / PAC08",km:55.0,ll:[37.83285,-25.39137],s:"Refeição quente · assistência · sem controlo de tempo"},
+ {id:"PAC09",n:"PAC09",km:57.5,ll:[37.82079,-25.40291],s:"Água · controlo"},
+ {id:"PAC10GZ",n:"PAC10GZ",km:75.9,ll:[37.79571,-25.49719],s:"Abastecimento · assistência · público"},
+ {id:"PAC11",n:"PAC11",km:81.3,ll:[37.77725,-25.49111],s:"Água · controlo · público"},
+ {id:"PAC12",n:"PAC12",km:92.6,ll:[37.72635,-25.48074],s:"Abastecimento · controlo"},
+ {id:"PAC13",n:"PAC13",km:95.2,ll:[37.71443,-25.46877],s:"Abastecimento · zona de público"},
+ {id:"finish",n:"Meta",km:102.6,ll:[37.7167,-25.4404],s:"Vila Franca do Campo"}];
+const START=Date.UTC(2026,11,4,22,0); // 21:00 Açores
+const TOTAL=102.6, DPLUS=4797;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let state={passes:{},target:20,note:""};
+const setState=s=>{state={passes:(s&&s.passes)||{},target:+(s&&s.target)||20,note:(s&&s.note)||""}};
+
+const hav=(a,b)=>{const t=Math.PI/180,dl=(b[0]-a[0])*t,dn=(b[1]-a[1])*t,x=Math.sin(dl/2)**2+Math.cos(a[0]*t)*Math.cos(b[0]*t)*Math.sin(dn/2)**2;return 12742*Math.asin(Math.sqrt(x))};
+const cum=[0],up=[0];
+for(let i=1;i<ROUTE.length;i++){cum.push(cum[i-1]+hav(ROUTE[i-1],ROUTE[i]));up.push(up[i-1]+Math.max(0,ROUTE[i][2]-ROUTE[i-1][2]))}
+const kS=TOTAL/cum[cum.length-1], uS=DPLUS/up[up.length-1];
+for(let i=0;i<cum.length;i++){cum[i]*=kS;up[i]*=uS}
+function idxAt(km){let lo=0,hi=cum.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(cum[m]<=km)lo=m;else hi=m}return lo}
+function at(km){km=Math.max(0,Math.min(TOTAL,km));const i=idxAt(km),j=Math.min(i+1,cum.length-1),f=cum[j]>cum[i]?(km-cum[i])/(cum[j]-cum[i]):0;
+  return{lat:ROUTE[i][0]+f*(ROUTE[j][0]-ROUTE[i][0]),lon:ROUTE[i][1]+f*(ROUTE[j][1]-ROUTE[i][1]),ele:ROUTE[i][2]+f*(ROUTE[j][2]-ROUTE[i][2]),up:up[i]+f*(up[j]-up[i])}}
+const effort=km=>km+at(km).up/100;
+const effortToKm=e=>{let lo=0,hi=TOTAL;for(let k=0;k<40;k++){const m=(lo+hi)/2;if(effort(m)<e)lo=m;else hi=m}return lo};
+const ETOT=effort(TOTAL);
+const fmt=(ms,tz)=>new Intl.DateTimeFormat("pt-PT",{timeZone:tz,hour:"2-digit",minute:"2-digit"}).format(new Date(ms));
+const day=ms=>new Intl.DateTimeFormat("pt-PT",{timeZone:"Europe/Lisbon",weekday:"short"}).format(new Date(ms)).replace(".","");
+const dur=ms=>{const m=Math.max(0,Math.round(ms/60000));return Math.floor(m/60)+"h"+String(m%60).padStart(2,"0")};
+
+function model(now){
+  const known=CPS.filter(c=>c.id!=="start"&&state.passes[c.id]).map(c=>({c,t:state.passes[c.id]})).sort((a,b)=>a.c.km-b.c.km);
+  const last=known.length?known[known.length-1]:{c:CPS[0],t:START};
+  const eLast=effort(last.c.km);
+  let rate=state.target*3600000/ETOT;
+  if(known.length)rate=(last.t-START)/eLast*1.06;
+  const finished=!!state.passes.finish;
+  let km;
+  if(now<START)km=0; else if(finished)km=TOTAL;
+  else{const next=CPS.find(c=>c.km>last.c.km+0.01);km=effortToKm(eLast+(now-last.t)/rate);if(next&&km>next.km-0.2&&next.id!=="BV02")km=Math.max(last.c.km,next.km-0.2);km=Math.min(km,TOTAL-0.2)}
+  const eta=c=>state.passes[c.id]||(c.km<=last.c.km?null:last.t+(effort(c.km)-eLast)*rate);
+  return{known,last,km,eta,finished};
+}
+
+// real map
+let map=null,doneLine,runner,cpMarkers=[];
+if(window.L){
+  map=L.map("map",{zoomControl:true,attributionControl:true});
+  const topo=L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png",{maxZoom:17,attribution:'Mapa: &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)'});
+  const osm=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'});
+  topo.addTo(map);
+  L.control.layers({"Topográfico":topo,"Ruas":osm},null,{position:"topright"}).addTo(map);
+  const ll=ROUTE.map(p=>[p[0],p[1]]);
+  L.polyline(ll,{color:"#0f1513",weight:7,opacity:.55}).addTo(map);
+  L.polyline(ll,{color:"#1d3b31",weight:4}).addTo(map);
+  doneLine=L.polyline([],{color:"#ff6a2b",weight:6}).addTo(map);
+  CPS.forEach((c,k)=>{const lab=c.id==="start"?"P":c.id==="finish"?"M":String(k);
+    const m=L.marker(c.ll,{icon:L.divIcon({className:"",html:`<div class="cpm">${lab}</div>`,iconSize:[26,26],iconAnchor:[13,13]})}).addTo(map).bindPopup(`<b>${esc(c.n)}</b> · ${String(c.km).replace(".",",")} km<br>${esc(c.s)}`);
+    cpMarkers.push([c,m]);});
+  runner=L.marker(CPS[0].ll,{zIndexOffset:1000,icon:L.divIcon({className:"",html:'<div class="rm"><b></b><i></i></div>',iconSize:[24,24],iconAnchor:[12,12]})}).addTo(map).bindPopup("Luís (#143)");
+  map.fitBounds(L.latLngBounds(ll),{padding:[16,16]});
+}else{$("map").textContent="Não foi possível carregar o mapa.";}
+$("center").addEventListener("click",()=>{if(map&&runner)map.setView(runner.getLatLng(),14)});
+
+const prof=$("prof");
+function drawProf(){const m=model(Date.now()),w=prof.clientWidth,h=prof.clientHeight;if(!w)return;
+  const pad={l:34,r:10,t:12,b:22},X=km=>pad.l+km/TOTAL*(w-pad.l-pad.r),Y=e=>pad.t+(1-e/1000)*(h-pad.t-pad.b);
+  const line=ROUTE.map((p,i)=>`${X(cum[i]).toFixed(1)},${Y(p[2]).toFixed(1)}`).join(" ");
+  const i=idxAt(m.km),doneL=ROUTE.slice(0,i+1).map((p,k)=>`${X(cum[k]).toFixed(1)},${Y(p[2]).toFixed(1)}`).join(" ");
+  const ticks=(w<520?[0,50,100]:[0,20,40,60,80,100]).map(k=>`<text x="${X(k)}" y="${h-5}" font-size="12" fill="#9db0a7" text-anchor="middle">${k} km</text>`).join("");
+  prof.innerHTML=`<polygon points="${X(0)},${Y(0)} ${line} ${X(TOTAL)},${Y(0)}" fill="#2f6b4f55"/><polyline points="${line}" fill="none" stroke="#5d7a6f" stroke-width="1.5"/>
+  ${i>0?`<polygon points="${X(0)},${Y(0)} ${doneL} ${X(cum[i])},${Y(0)}" fill="#ff6a2b33"/><polyline points="${doneL}" fill="none" stroke="#ff6a2b" stroke-width="2"/>`:""}
+  <text x="4" y="${Y(900)+4}" font-size="12" fill="#9db0a7">900 m</text><text x="4" y="${Y(0)}" font-size="12" fill="#9db0a7">0</text>
+  ${CPS.slice(1,-1).map(c=>`<line x1="${X(c.km)}" x2="${X(c.km)}" y1="${pad.t}" y2="${Y(0)}" stroke="#ffffff18"/>`).join("")}
+  <line x1="${X(m.km)}" x2="${X(m.km)}" y1="${pad.t}" y2="${Y(0)}" stroke="#ff6a2b" stroke-width="2"/><circle cx="${X(m.km)}" cy="${Y(at(m.km).ele)}" r="5" fill="#ff6a2b" stroke="#fff" stroke-width="2"/>${ticks}`;
+}
+const roProf=new ResizeObserver(drawProf);roProf.observe(prof);
+
+function render(){
+  const now=Date.now(),m=model(now),cur=at(m.km);
+  if(map){const i=idxAt(m.km);doneLine.setLatLngs(ROUTE.slice(0,i+1).map(p=>[p[0],p[1]]).concat([[cur.lat,cur.lon]]));runner.setLatLng([cur.lat,cur.lon]);
+    cpMarkers.forEach(([c,mk])=>{const d=state.passes[c.id]||(c.id==="start"&&now>=START);const el=mk.getElement();el&&el.firstChild&&el.firstChild.classList.toggle("done",!!d)})}
+  drawProf();
+  $("gmaps").href=`https://www.google.com/maps/search/?api=1&query=${cur.lat.toFixed(5)},${cur.lon.toFixed(5)}`;
+  const next=CPS.find(c=>c.km>m.last.c.km+0.01&&!state.passes[c.id]);
+  $("sKm").textContent=(m.km<10?m.km.toFixed(1):Math.round(m.km)).toString().replace(".",",")+" km";
+  $("sKmL").textContent=now>=START&&!m.finished?"estimado · de 102,6":"de 102,6 km";
+  if(now<START){$("sT").textContent=dur(START-now);$("sTL").textContent="para a partida"}
+  else if(m.finished){$("sT").textContent=dur(state.passes.finish-START);$("sTL").textContent="tempo final"}
+  else{$("sT").textContent=dur(now-START);$("sTL").textContent="em prova"}
+  if(next&&!m.finished){const e=m.eta(next);$("sNext").textContent=e?fmt(e,"Europe/Lisbon"):"–";$("sNextL").textContent=next.n+" (prev.)"}
+  else{$("sNext").textContent="Meta";$("sNextL").textContent=m.finished?"terminou!":"–"}
+  let msg;
+  if(now<START)msg=`Partida às <strong>21:00 dos Açores</strong> (22:00 em Lisboa), sexta 4 dez, na Vila do Nordeste.`;
+  else if(m.finished)msg=`<strong>Terminou</strong> em Vila Franca do Campo às ${fmt(state.passes.finish,"Europe/Lisbon")} (Lisboa).`;
+  else if(m.known.length)msg=`Última passagem registada: <strong>${esc(m.last.c.n)}</strong> às ${fmt(m.last.t,"Europe/Lisbon")} (Lisboa). Posição atual estimada pelo ritmo que leva.`;
+  else msg=`Em prova. O ponto laranja é uma <strong>estimativa</strong> para um ritmo de 20 h até à meta. A posição real está no <a href="https://map.stopandgo.pro/m/epic-trail-run-azores-2026-sg1957" target="_blank" rel="noopener">GPS em direto</a>.`;
+  $("msg").innerHTML=msg;
+  $("note").textContent=state.note||"";
+  $("cps").innerHTML=CPS.map(c=>{const t=c.id==="start"?START:m.eta(c),real=c.id==="start"||!!state.passes[c.id];
+    const cls=real&&(c.id!=="start"||now>=START)?"done":(next&&c.id===next.id?"now":"");
+    const tt=t?`<span class="t${real?"":" est"}">${real?"":"~"}${fmt(t,"Europe/Lisbon")} <small>${day(t)}</small></span>`:`<span class="t est">–</span>`;
+    const split=real&&c.id!=="start"?` · ${dur(t-START)} de prova`:"";
+    return`<li class="${cls}"><div class="row"><span><span class="cp">${esc(c.n)}</span> <span class="km">${String(c.km).replace(".",",")} km</span></span>${tt}</div><div class="sub">${esc(c.s)}${split}</div></li>`}).join("");
+}
+
+render();
+const tick=setInterval(render,30000);
+}
+</script>
+</body>
+</html>
