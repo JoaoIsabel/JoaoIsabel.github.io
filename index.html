@@ -1,7 +1,167 @@
 <!DOCTYPE html>
-<html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>joaoisabel.com</title><meta http-equiv="refresh" content="0; url=/epic100luis/">
-<link rel="canonical" href="/epic100luis/"></head>
-<body style="font-family:system-ui,sans-serif;background:#0f1513;color:#eef3ef;padding:24px">
-<p><a style="color:#7fd1a3" href="/epic100luis/">Acompanhar o Luís no EPIC 100K →</a></p>
-</body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>João Isabel · Frontend Developer</title>
+<meta name="description" content="João Isabel, Frontend Developer at Worten in Lisbon. From spreadsheets to divs.">
+<meta property="og:title" content="João Isabel · Frontend Developer">
+<meta property="og:description" content="From spreadsheets to divs: a career in commits.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* VOICE: friendly, confident, a little nerdy
+   IDEA: a career read as a git log, from back office to front end
+   PICTURE: the commit graph itself, one branch merging into main
+   COLOUR/TYPE: paper white or deep graphite, one tomato accent; DM Sans + JetBrains Mono for hashes
+   LAYOUT: hero, three numbers, the graph, a small footer */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf8,#121416);--card:light-dark(#ffffff,#1a1d20);--ink:light-dark(#15181b,#eef0f2);--mute:light-dark(#5f666d,#9aa3ab);--line:light-dark(#e4e4df,#2b3035);--hot:#ff5a36;--hot2:light-dark(#ffe4dc,#3a2019)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(5vw,18px)}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{padding:clamp(48px,10vw,96px) 0 28px}
+.hello{display:inline-flex;gap:8px;align-items:center;font-size:15px;color:var(--mute)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--hot);box-shadow:0 0 0 4px var(--hot2)}
+h1{font-size:clamp(40px,9vw,68px);line-height:1.02;letter-spacing:-.02em;margin:14px 0 10px;font-weight:800;text-wrap:balance}
+h1 .tag{color:var(--hot)}
+.lede{font-size:clamp(18px,2.6vw,21px);color:var(--mute);margin:0;max-width:34em}
+.lede b{color:var(--ink)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:999px;border:1.5px solid var(--ink);text-decoration:none;font-weight:600}
+.btn.hot{background:var(--ink);color:var(--bg)}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:36px 0 8px}
+.nums div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.nums b{display:block;font-size:clamp(28px,6vw,40px);line-height:1;font-weight:800}
+.nums span{font-size:14px;color:var(--mute)}
+</style>
+<header class="wrap hero">
+  <span class="hello"><span class="dot"></span>Lisbon, Portugal</span>
+  <h1>João Isabel<br><span class="tag">&lt;Frontend Developer /&gt;</span></h1>
+  <p class="lede">Building the web at <b>Worten</b>. Before that, many years of spreadsheets, databases and reports. Turns out the best way to make numbers make sense is to put them on a screen people enjoy using.</p>
+  <div class="cta">
+    <a class="btn hot" href="https://www.linkedin.com/in/joaoisabel/" target="_blank" rel="noopener">LinkedIn →</a>
+    <a class="btn" href="#log">Read the git log</a>
+  </div>
+  <div class="nums">
+    <div><b id="nFront">5+</b><span>years in frontend</span></div>
+    <div><b id="nTotal">19</b><span>years working</span></div>
+    <div><b>9</b><span>roles, 1 career switch</span></div>
+  </div>
+</header>
+
+<style>
+h2{font-size:clamp(26px,5vw,34px);margin:48px 0 6px;font-weight:800;letter-spacing:-.01em}
+.sub{color:var(--mute);margin:0 0 22px;font-size:15px}
+.log{list-style:none;margin:0;padding:0;position:relative}
+.log::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:3px;border-radius:3px;background:var(--line)}
+.c{position:relative;padding:0 0 22px 44px}
+.c::before{content:"";position:absolute;left:4px;top:7px;width:17px;height:17px;border-radius:50%;background:var(--bg);border:3px solid var(--mute)}
+.c.now::before{background:var(--hot);border-color:var(--hot);box-shadow:0 0 0 6px var(--hot2)}
+.c.dev::before{border-color:var(--hot)}
+.c.merge{padding-top:6px}
+.c.merge::before{border-color:var(--hot);border-style:dashed}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.c.now .card{border-color:var(--hot)}
+.meta{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;font-size:13px;color:var(--mute)}
+.hash{color:var(--hot);font-weight:600}
+.role{font-size:19px;font-weight:700;margin:4px 0 0;line-height:1.25}
+.org{color:var(--mute);font-weight:600}
+.desc{margin:6px 0 0;font-size:15.5px}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--hot2);color:var(--hot);margin-left:4px;vertical-align:2px}
+.branch{margin:-4px 0 18px 44px;font-size:13px;color:var(--mute)}
+@media(max-width:480px){.c{padding-left:38px}.branch{margin-left:38px}}
+</style>
+<main class="wrap" id="log">
+  <h2>git log --career</h2>
+  <p class="sub">Newest first. A long detour through data before landing on the front end.</p>
+  <ol class="log">
+    <li class="c now"><div class="card">
+      <div class="meta"><span class="hash mono">HEAD → main</span><span>Mar 2021 – present · <span id="wDur">5 yrs</span></span></div>
+      <p class="role">Frontend Developer <span class="pill">current</span></p>
+      <div class="org">Worten Portugal · Full-time</div>
+    </div></li>
+    <li class="c dev"><div class="card">
+      <div class="meta"><span class="hash mono">a11y42e</span><span>Jan – Apr 2023 · 4 mos</span></div>
+      <p class="role">Education Volunteer</p>
+      <div class="org">Junior Achievement Portugal · Remote</div>
+      <p class="desc">Teaching and public speaking, helping kids and teens build skills for citizenship, entrepreneurship and employability.</p>
+    </div></li>
+    <li class="c dev"><div class="card">
+      <div class="meta"><span class="hash mono">f1rst0k</span><span>Nov 2020 – Feb 2021 · 4 mos</span></div>
+      <p class="role">Freelance Web Developer</p>
+      <div class="org">SheerME · Lisbon</div>
+      <p class="desc">Built a front- and back-end digital schedule for customers to manage their bookings.</p>
+    </div></li>
+    <li class="c merge"><div class="card">
+      <div class="meta"><span class="hash mono">merge</span><span>career-switch → main</span></div>
+      <p class="role">Learned to code</p>
+      <div class="org">Wild Code School</div>
+      <p class="desc">The pivot. From reading the data to building the thing people use.</p>
+    </div></li>
+    <li class="branch mono">— branch: before-the-code —</li>
+    <li class="c"><div class="card">
+      <div class="meta"><span class="hash mono">p0rtug4</span><span>Dec 2016 – Aug 2020 · 3 yrs 9 mos</span></div>
+      <p class="role">Manager</p>
+      <div class="org">Portugal Roots · Seasonal · Lisbon</div>
+    </div></li>
+    <li class="c"><div class="card">
+      <div class="meta"><span class="hash mono">b4nk1ng</span><span>Aug 2014 – Dec 2016 · 2 yrs 5 mos</span></div>
+      <p class="role">Operations Department</p>
+      <div class="org">Banco Finantia · Lisbon</div>
+    </div></li>
+    <li class="c"><div class="card">
+      <div class="meta"><span class="hash mono">sql4ever</span><span>Mar 2012 – Aug 2014 · 2 yrs 6 mos</span></div>
+      <p class="role">Controller / Database Analyst</p>
+      <div class="org">Neodent · Lisbon</div>
+    </div></li>
+    <li class="c"><div class="card">
+      <div class="meta"><span class="hash mono">c0ntr0l</span><span>Sep 2010 – Mar 2012 · 1 yr 7 mos</span></div>
+      <p class="role">Controller</p>
+      <div class="org">Segurihigiene – Medicina no Trabalho · Lisbon</div>
+    </div></li>
+    <li class="c"><div class="card">
+      <div class="meta"><span class="hash mono">kp1s0k</span><span>Sep 2009 – Sep 2010 · 1 yr 1 mo</span></div>
+      <p class="role">Performance Reporting Team</p>
+      <div class="org">The Phone House</div>
+    </div></li>
+    <li class="c"><div class="card">
+      <div class="meta"><span class="hash mono">init</span><span>Aug 2007 – Sep 2009 · 2 yrs 2 mos</span></div>
+      <p class="role">Commercial Back Office Support</p>
+      <div class="org">The Nielsen Company (ACNielsen)</div>
+      <p class="desc">Where it all started: data, data and more data.</p>
+    </div></li>
+  </ol>
+</main>
+
+<style>
+.foot{padding:30px 0 60px;color:var(--mute);font-size:15px;border-top:1px solid var(--line);margin-top:30px}
+.foot a{font-weight:600;color:var(--ink)}
+</style>
+<footer class="wrap foot">
+  <p>Want to talk frontend, data or anything in between? Find me on <a href="https://www.linkedin.com/in/joaoisabel/" target="_blank" rel="noopener">LinkedIn</a>.</p>
+  <p class="mono" style="font-size:13px">git commit -m "thanks for scrolling"</p>
+</footer>
+
+<script>
+{
+  var now = new Date();
+  function months(y, m) { return (now.getFullYear() - y) * 12 + (now.getMonth() - m); }
+  var w = months(2021, 2), fr = months(2020, 10), tot = months(2007, 7);
+  var yrs = Math.floor(w / 12), mos = w % 12;
+  document.getElementById("wDur").textContent = yrs + " yrs" + (mos ? " " + mos + " mos" : "");
+  document.getElementById("nFront").textContent = Math.floor(fr / 12) + "+";
+  document.getElementById("nTotal").textContent = Math.floor(tot / 12);
+}
+</script>
+</body>
+</html>
