@@ -208,7 +208,7 @@ h2{font-size:clamp(26px,5vw,34px);margin:48px 0 6px;font-weight:800;letter-spaci
 <script>
 {
   var REGIONS = [
-    { id: "europe", n: "Europe", W: -28, E: 40, N: 60, S: 30 },
+    { id: "europe", n: "Europe", W: -28, E: 40, N: 61, S: 30 },
     { id: "asia", n: "Asia", W: 55, E: 125, N: 45, S: 5 },
     { id: "africa", n: "Africa", W: -20, E: 55, N: 38, S: -36 },
     { id: "americas", n: "Americas", W: -128, E: -32, N: 55, S: -56 },
@@ -217,17 +217,22 @@ h2{font-size:clamp(26px,5vw,34px);margin:48px 0 6px;font-weight:800;letter-spaci
   var TRIPS = [
     { y: "2026", t: "Scottish Highlands", w: "while at Worten", p: [["Edinburgh", 55.95, -3.19], ["Inverness", 57.48, -4.22], ["Isle of Skye", 57.27, -6.21]] },
     { y: "2024", t: "Snow in the south", w: "while at Worten", p: [["Sierra Nevada", 37.09, -3.40]] },
+    { y: "2024", t: "China", w: "while at Worten", p: [["Beijing", 39.90, 116.41], ["Xi'an", 34.34, 108.94], ["Shanghai", 31.23, 121.47]] },
     { y: "2023", t: "Islands and old towns", w: "while at Worten", p: [["Cáceres", 39.48, -6.37], ["Ponta Delgada", 37.74, -25.67], ["Ibiza", 38.91, 1.43]] },
     { y: "2022", t: "Northern Spain and beyond", w: "while at Worten", p: [["Santander", 43.46, -3.80], ["Bilbao", 43.26, -2.93], ["Burgos", 42.34, -3.70], ["Salamanca", 40.97, -5.66], ["Biarritz", 43.48, -1.56], ["Dublin", 53.35, -6.26]] },
     { y: "2020", t: "Toledo", w: "", p: [["Toledo", 39.86, -4.03]] },
     { y: "2019", t: "Basque coast", w: "while at Portugal Roots", p: [["Bayonne", 43.49, -1.47]] },
     { y: "2018", t: "Riviera road trip", w: "while at Portugal Roots", p: [["Monaco", 43.74, 7.42], ["Sanremo", 43.82, 7.78], ["Cannes", 43.55, 7.02], ["Marseille", 43.30, 5.37], ["Genoa", 44.41, 8.93], ["Cinque Terre", 44.13, 9.71]] },
+    { y: "2016", t: "Thailand", w: "", p: [["Bangkok", 13.76, 100.50], ["Chiang Mai", 18.79, 98.98], ["Phuket", 7.88, 98.39], ["Phi Phi", 7.74, 98.77]] },
     { y: "2015", t: "London and Menorca", w: "while at Banco Finantia", p: [["London", 51.51, -0.13], ["Menorca", 39.95, 4.05]] },
     { y: "2014", t: "Madeira", w: "while at Neodent", p: [["Madeira", 32.75, -16.95]] },
     { y: "2013", t: "Paris", w: "while at Neodent", p: [["Paris", 48.86, 2.35]] },
-    { y: "2012", t: "India", w: "", p: [["India", 22.5, 79.0]] },
+    { y: "2012", t: "India", w: "", p: [["New Delhi", 28.61, 77.21], ["Agra", 27.18, 78.01], ["Jaipur", 26.91, 75.79], ["Jodhpur", 26.24, 73.02], ["Udaipur", 24.59, 73.71], ["Ahmedabad", 23.02, 72.57], ["Mumbai", 19.08, 72.88]] },
     { y: "2011", t: "Menorca", w: "while at Segurihigiene", p: [["Menorca", 39.95, 4.05]] },
-    { y: "2010", t: "Central Europe and the Balkans", w: "", p: [["Vienna", 48.21, 16.37], ["Budapest", 47.50, 19.04], ["Kraków", 50.06, 19.94], ["Bratislava", 48.15, 17.11], ["Prague", 50.08, 14.44], ["Ljubljana", 46.06, 14.51], ["Rijeka", 45.33, 14.44], ["Zagreb", 45.81, 15.98], ["Split", 43.51, 16.44], ["Dubrovnik", 42.65, 18.09]] }
+    { y: "2010", t: "Central Europe and the Balkans", w: "", p: [["Vienna", 48.21, 16.37], ["Budapest", 47.50, 19.04], ["Kraków", 50.06, 19.94], ["Bratislava", 48.15, 17.11], ["Prague", 50.08, 14.44], ["Ljubljana", 46.06, 14.51], ["Rijeka", 45.33, 14.44], ["Zagreb", 45.81, 15.98], ["Split", 43.51, 16.44], ["Dubrovnik", 42.65, 18.09]] },
+    { y: "2005", t: "Scandinavia", w: "before git init", p: [["Copenhagen", 55.68, 12.57], ["Lund", 55.70, 13.19], ["Stockholm", 59.33, 18.07]] },
+    { y: "1999", t: "Chile", w: "before git init", p: [["Santiago", -33.45, -70.67], ["Picarquín", -33.94, -70.66]] },
+    { y: "1998", t: "New York", w: "before git init", p: [["New York", 40.71, -74.01]] }
   ];
   var W = 650, H = 373, PAD = 14;
   var svg = document.getElementById("tmap");
