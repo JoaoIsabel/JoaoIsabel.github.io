@@ -148,32 +148,32 @@ h2{font-size:clamp(26px,5vw,34px);margin:48px 0 6px;font-weight:800;letter-spaci
 .mapcard{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:10px;overflow:hidden}
 .mapcard svg{display:block;width:100%;height:auto}
 .land{fill:var(--mute);opacity:.32}
-.pin{fill:var(--hot)}
-.pin-ring{fill:none;stroke:var(--hot);stroke-width:2;opacity:.5;animation:ring 2.4s ease-out infinite;transform-box:fill-box;transform-origin:center}
-@keyframes ring{0%{transform:scale(1);opacity:.6}100%{transform:scale(2.6);opacity:0}}
+.pin{fill:var(--hot);transition:opacity .2s}
+.pin.dim{opacity:.18}
+.pin.on{stroke:var(--card);stroke-width:2.5}
+.ring{fill:none;stroke:var(--hot);stroke-width:2;animation:ring 2.2s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes ring{0%{transform:scale(1);opacity:.7}100%{transform:scale(2.8);opacity:0}}
 .home{fill:var(--ink)}
 .lbl{font:600 19px "DM Sans",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
 .yr{font:600 15px "JetBrains Mono",monospace;fill:var(--hot)}
-.trip-list{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
-.trip-list li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:15px;line-height:1.35}
-.trip-list b{font-size:16px}
-.trip-list .y{color:var(--hot);font-weight:600;font-size:13px;margin-left:6px}
-.trip-list .w{display:block;color:var(--mute);font-size:13.5px}
+.hint{font-size:13.5px;color:var(--mute);margin:10px 2px 0}
+.trip-list{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.trip{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;line-height:1.35;min-height:44px}
+.trip:hover{border-color:var(--mute)}
+.trip[aria-pressed="true"]{border-color:var(--hot);box-shadow:0 0 0 3px var(--hot2)}
+.trip:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.trip .y{color:var(--hot);font-weight:600;font-size:13px}
+.trip b{display:block;font-size:16px}
+.trip .pl{display:block;font-size:14px;margin-top:2px}
+.trip .w{display:block;color:var(--mute);font-size:13px;margin-top:2px}
 .weekend{color:var(--mute);font-size:15px;margin:14px 0 0}
 </style>
 <section class="wrap trips" id="trips">
   <h2>git checkout off-the-clock</h2>
-  <p class="sub">Not only code. Trips I took while working at each place, from my photo albums.</p>
-  <div class="mapcard"><svg id="tmap" viewBox="0 0 650 390" role="img" aria-label="Map of Europe with the places João has travelled to"></svg></div>
-  <ul class="trip-list">
-    <li><b>Menorca</b><span class="y">2011</span><span class="w">while at Segurihigiene</span></li>
-    <li><b>India</b><span class="y">2012</span><span class="w">too far for this map</span></li>
-    <li><b>Paris</b><span class="y">2013</span><span class="w">while at Neodent</span></li>
-    <li><b>Madeira</b><span class="y">2014</span><span class="w">while at Neodent</span></li>
-    <li><b>London</b><span class="y">2015</span><span class="w">while at Banco Finantia</span></li>
-    <li><b>Menorca, again</b><span class="y">2015</span><span class="w">while at Banco Finantia</span></li>
-    <li><b>Bayonne</b><span class="y">2019</span><span class="w">while at Portugal Roots</span></li>
-  </ul>
+  <p class="sub">Not only code. Trips I took over the years, and where I was working at the time.</p>
+  <div class="mapcard"><svg id="tmap" viewBox="0 0 650 373" role="img" aria-label="Map of Europe with the places João has travelled to"></svg></div>
+  <p class="hint">Tap a trip to light it up on the map.</p>
+  <ul class="trip-list" id="tripList"></ul>
   <p class="weekend">Plus plenty of weekends at home: Tróia, Comporta, Praia Verde, Albufeira, Castelo do Bode, Oleiros and NOS Alive.</p>
 </section>
 
@@ -200,7 +200,22 @@ h2{font-size:clamp(26px,5vw,34px);margin:48px 0 6px;font-weight:800;letter-spaci
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
 <script>
 {
-  var W = 650, H = 390, WEST = -25, EAST = 40, NORTH = 60, SOUTH = 30;
+  var TRIPS = [
+    { y: "2026", t: "Scottish Highlands", w: "while at Worten", p: [["Edinburgh", 55.95, -3.19], ["Inverness", 57.48, -4.22], ["Isle of Skye", 57.27, -6.21]] },
+    { y: "2024", t: "Snow in the south", w: "while at Worten", p: [["Sierra Nevada", 37.09, -3.40]] },
+    { y: "2023", t: "Islands and old towns", w: "while at Worten", p: [["Cáceres", 39.48, -6.37], ["Ponta Delgada", 37.74, -25.67], ["Ibiza", 38.91, 1.43]] },
+    { y: "2022", t: "Northern Spain and beyond", w: "while at Worten", p: [["Santander", 43.46, -3.80], ["Bilbao", 43.26, -2.93], ["Burgos", 42.34, -3.70], ["Salamanca", 40.97, -5.66], ["Biarritz", 43.48, -1.56], ["Dublin", 53.35, -6.26]] },
+    { y: "2020", t: "Toledo", w: "", p: [["Toledo", 39.86, -4.03]] },
+    { y: "2019", t: "Basque coast", w: "while at Portugal Roots", p: [["Bayonne", 43.49, -1.47]] },
+    { y: "2018", t: "Riviera road trip", w: "while at Portugal Roots", p: [["Monaco", 43.74, 7.42], ["Sanremo", 43.82, 7.78], ["Cannes", 43.55, 7.02], ["Marseille", 43.30, 5.37], ["Genoa", 44.41, 8.93], ["Cinque Terre", 44.13, 9.71]] },
+    { y: "2015", t: "London and Menorca", w: "while at Banco Finantia", p: [["London", 51.51, -0.13], ["Menorca", 39.95, 4.05]] },
+    { y: "2014", t: "Madeira", w: "while at Neodent", p: [["Madeira", 32.75, -16.95]] },
+    { y: "2013", t: "Paris", w: "while at Neodent", p: [["Paris", 48.86, 2.35]] },
+    { y: "2012", t: "India", w: "too far for this map", p: [] },
+    { y: "2011", t: "Menorca", w: "while at Segurihigiene", p: [["Menorca", 39.95, 4.05]] },
+    { y: "2010", t: "Central Europe and the Balkans", w: "", p: [["Vienna", 48.21, 16.37], ["Budapest", 47.50, 19.04], ["Kraków", 50.06, 19.94], ["Bratislava", 48.15, 17.11], ["Prague", 50.08, 14.44], ["Ljubljana", 46.06, 14.51], ["Rijeka", 45.33, 14.44], ["Zagreb", 45.81, 15.98], ["Split", 43.51, 16.44], ["Dubrovnik", 42.65, 18.09]] }
+  ];
+  var W = 650, H = 373, WEST = -28, EAST = 40, NORTH = 60, SOUTH = 30;
   var kx = W / (EAST - WEST), ky = H / (NORTH - SOUTH);
   function px(lon) { return (lon - WEST) * kx; }
   function py(lat) { return (NORTH - lat) * ky; }
@@ -208,26 +223,49 @@ h2{font-size:clamp(26px,5vw,34px);margin:48px 0 6px;font-weight:800;letter-spaci
   var NS = "http://www.w3.org/2000/svg";
   function el(name, attrs, parent) { var e = document.createElementNS(NS, name); for (var k in attrs) e.setAttribute(k, attrs[k]); (parent || svg).appendChild(e); return e; }
   var dots = el("g", {});
-  var pins = el("g", {});
-  var places = [
-    { n: "Lisbon", lat: 38.72, lon: -9.14, home: true, dx: -14, dy: 6, a: "end" },
-    { n: "Menorca", y: "2011 · 2015", lat: 39.95, lon: 4.05, dx: 14, dy: 6, a: "start" },
-    { n: "Paris", y: "2013", lat: 48.86, lon: 2.35, dx: 14, dy: 6, a: "start" },
-    { n: "Madeira", y: "2014", lat: 32.75, lon: -16.95, dx: 14, dy: 6, a: "start" },
-    { n: "London", y: "2015", lat: 51.51, lon: -0.13, dx: -14, dy: 6, a: "end" },
-    { n: "Bayonne", y: "2019", lat: 43.49, lon: -1.47, dx: -14, dy: 6, a: "end" }
-  ];
-  places.forEach(function (p) {
-    var x = px(p.lon), y = py(p.lat);
-    if (!p.home) el("circle", { cx: x, cy: y, r: 7, "class": "pin-ring" }, pins);
-    el("circle", { cx: x, cy: y, r: p.home ? 6 : 7, "class": p.home ? "home" : "pin" }, pins);
-    var t = el("text", { x: x + p.dx, y: y + p.dy, "text-anchor": p.a, "class": "lbl" }, pins);
-    t.textContent = p.n + (p.home ? " · home" : "");
-    if (p.y) { var t2 = el("text", { x: x + p.dx, y: y + p.dy + 18, "text-anchor": p.a, "class": "yr" }, pins); t2.textContent = p.y; }
+  var rings = el("g", {});
+  var pinsG = el("g", {});
+  var labels = el("g", {});
+  var home = el("circle", { cx: px(-9.14), cy: py(38.72), r: 6, "class": "home" }, labels);
+  var hl = el("text", { x: px(-9.14) - 12, y: py(38.72) + 24, "text-anchor": "end", "class": "lbl" }, labels); hl.textContent = "Lisbon · home";
+  var ia = el("text", { x: W - 12, y: py(35), "text-anchor": "end", "class": "lbl" }, labels); ia.textContent = "India →";
+  var ib = el("text", { x: W - 12, y: py(35) + 18, "text-anchor": "end", "class": "yr" }, labels); ib.textContent = "2012 · off the map";
+  var pins = [];
+  TRIPS.forEach(function (trip, ti) {
+    trip.p.forEach(function (pl) {
+      var c = el("circle", { cx: px(pl[2]).toFixed(1), cy: py(pl[1]).toFixed(1), r: 5, "class": "pin" }, pinsG);
+      var tt = document.createElementNS(NS, "title"); tt.textContent = pl[0] + " · " + trip.y; c.appendChild(tt);
+      pins.push({ c: c, ti: ti, lat: pl[1], lon: pl[2] });
+    });
   });
-  var ix = W - 12, iy = py(36);
-  var ia = el("text", { x: ix, y: iy, "text-anchor": "end", "class": "lbl" }, pins); ia.textContent = "India →";
-  var ib = el("text", { x: ix, y: iy + 18, "text-anchor": "end", "class": "yr" }, pins); ib.textContent = "2012 · off the map";
+  var list = document.getElementById("tripList");
+  var buttons = [];
+  var sel = -1;
+  function show(ti) {
+    sel = ti;
+    while (rings.firstChild) rings.removeChild(rings.firstChild);
+    pins.forEach(function (p) {
+      var on = ti === -1 || p.ti === ti;
+      p.c.setAttribute("class", "pin" + (ti === -1 ? "" : on ? " on" : " dim"));
+      p.c.setAttribute("r", ti !== -1 && on ? 7 : 5);
+      if (ti !== -1 && on) el("circle", { cx: px(p.lon), cy: py(p.lat), r: 7, "class": "ring" }, rings);
+    });
+    if (ti !== -1) pins.filter(function (p) { return p.ti === ti; }).forEach(function (p) { pinsG.appendChild(p.c); });
+    buttons.forEach(function (b, i) { b.setAttribute("aria-pressed", i === ti ? "true" : "false"); });
+  }
+  TRIPS.forEach(function (trip, ti) {
+    var li = document.createElement("li");
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "trip"; b.setAttribute("aria-pressed", "false");
+    var y = document.createElement("span"); y.className = "y"; y.textContent = trip.y;
+    var t = document.createElement("b"); t.textContent = trip.t;
+    var pl = document.createElement("span"); pl.className = "pl"; pl.textContent = trip.p.length ? trip.p.map(function (x) { return x[0]; }).join(", ") : "Several cities";
+    b.appendChild(y); b.appendChild(t); if (trip.p.length > 1) b.appendChild(pl);
+    if (trip.w) { var w = document.createElement("span"); w.className = "w"; w.textContent = trip.w; b.appendChild(w); }
+    b.addEventListener("click", function () { show(sel === ti ? -1 : ti); });
+    li.appendChild(b); list.appendChild(li); buttons.push(b);
+  });
+  show(-1);
   function inRing(lon, lat, ring) {
     var inside = false;
     for (var i = 0, j = ring.length - 1; i < ring.length; j = i++) {
@@ -242,8 +280,8 @@ h2{font-size:clamp(26px,5vw,34px);margin:48px 0 6px;font-weight:800;letter-spaci
     var polys = [];
     (land.geometry ? [land] : land.features).forEach(function (f) {
       var g = f.geometry;
-      var list = g.type === "Polygon" ? [g.coordinates] : g.coordinates;
-      list.forEach(function (poly) {
+      var gl = g.type === "Polygon" ? [g.coordinates] : g.coordinates;
+      gl.forEach(function (poly) {
         var r = poly[0], minx = 999, maxx = -999, miny = 999, maxy = -999;
         r.forEach(function (c) { if (c[0] < minx) minx = c[0]; if (c[0] > maxx) maxx = c[0]; if (c[1] < miny) miny = c[1]; if (c[1] > maxy) maxy = c[1]; });
         if (maxx < WEST - 1 || minx > EAST + 1 || maxy < SOUTH - 1 || miny > NORTH + 1) return;
@@ -262,7 +300,7 @@ h2{font-size:clamp(26px,5vw,34px);margin:48px 0 6px;font-weight:800;letter-spaci
             for (var h = 1; h < p.rings.length; h++) if (inRing(lon, lat, p.rings[h])) on = false;
           }
         }
-        if (on) { var c = document.createElementNS(NS, "circle"); c.setAttribute("cx", px(lon).toFixed(1)); c.setAttribute("cy", py(lat).toFixed(1)); c.setAttribute("r", "3.1"); c.setAttribute("class", "land"); frag.appendChild(c); }
+        if (on) { var c = document.createElementNS(NS, "circle"); c.setAttribute("cx", px(lon).toFixed(1)); c.setAttribute("cy", py(lat).toFixed(1)); c.setAttribute("r", "3"); c.setAttribute("class", "land"); frag.appendChild(c); }
       }
     }
     dots.appendChild(frag);
