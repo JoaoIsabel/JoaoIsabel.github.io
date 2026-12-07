@@ -144,6 +144,40 @@ h2{font-size:clamp(26px,5vw,34px);margin:48px 0 6px;font-weight:800;letter-spaci
 </main>
 
 <style>
+.trips{margin-top:8px}
+.mapcard{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:10px;overflow:hidden}
+.mapcard svg{display:block;width:100%;height:auto}
+.land{fill:var(--line)}
+.pin{fill:var(--hot)}
+.pin-ring{fill:none;stroke:var(--hot);stroke-width:2;opacity:.5;animation:ring 2.4s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes ring{0%{transform:scale(1);opacity:.6}100%{transform:scale(2.6);opacity:0}}
+.home{fill:var(--ink)}
+.lbl{font:600 19px "DM Sans",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round}
+.yr{font:600 15px "JetBrains Mono",monospace;fill:var(--hot)}
+.trip-list{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.trip-list li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:15px;line-height:1.35}
+.trip-list b{font-size:16px}
+.trip-list .y{color:var(--hot);font-weight:600;font-size:13px;margin-left:6px}
+.trip-list .w{display:block;color:var(--mute);font-size:13.5px}
+.weekend{color:var(--mute);font-size:15px;margin:14px 0 0}
+</style>
+<section class="wrap trips" id="trips">
+  <h2>git checkout off-the-clock</h2>
+  <p class="sub">Not only code. Trips I took while working at each place, from my photo albums.</p>
+  <div class="mapcard"><svg id="tmap" viewBox="0 0 650 390" role="img" aria-label="Map of Europe with the places João has travelled to"></svg></div>
+  <ul class="trip-list">
+    <li><b>Menorca</b><span class="y">2011</span><span class="w">while at Segurihigiene</span></li>
+    <li><b>India</b><span class="y">2012</span><span class="w">too far for this map</span></li>
+    <li><b>Paris</b><span class="y">2013</span><span class="w">while at Neodent</span></li>
+    <li><b>Madeira</b><span class="y">2014</span><span class="w">while at Neodent</span></li>
+    <li><b>London</b><span class="y">2015</span><span class="w">while at Banco Finantia</span></li>
+    <li><b>Menorca, again</b><span class="y">2015</span><span class="w">while at Banco Finantia</span></li>
+    <li><b>Bayonne</b><span class="y">2019</span><span class="w">while at Portugal Roots</span></li>
+  </ul>
+  <p class="weekend">Plus plenty of weekends at home: Tróia, Comporta, Praia Verde, Albufeira, Castelo do Bode, Oleiros and NOS Alive.</p>
+</section>
+
+<style>
 .foot{padding-top:30px;padding-bottom:60px;color:var(--mute);font-size:15px;border-top:1px solid var(--line);margin-top:30px}
 .foot a{font-weight:600;color:var(--ink)}
 </style>
@@ -161,6 +195,78 @@ h2{font-size:clamp(26px,5vw,34px);margin:48px 0 6px;font-weight:800;letter-spaci
   document.getElementById("wDur").textContent = yrs + " yrs" + (mos ? " " + mos + " mos" : "");
   document.getElementById("nFront").textContent = Math.floor(fr / 12) + "+";
   document.getElementById("nTotal").textContent = Math.floor(tot / 12);
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script>
+{
+  var W = 650, H = 390, WEST = -25, EAST = 40, NORTH = 60, SOUTH = 30;
+  var kx = W / (EAST - WEST), ky = H / (NORTH - SOUTH);
+  function px(lon) { return (lon - WEST) * kx; }
+  function py(lat) { return (NORTH - lat) * ky; }
+  var svg = document.getElementById("tmap");
+  var NS = "http://www.w3.org/2000/svg";
+  function el(name, attrs, parent) { var e = document.createElementNS(NS, name); for (var k in attrs) e.setAttribute(k, attrs[k]); (parent || svg).appendChild(e); return e; }
+  var dots = el("g", {});
+  var pins = el("g", {});
+  var places = [
+    { n: "Lisbon", lat: 38.72, lon: -9.14, home: true, dx: -12, dy: 26, a: "end" },
+    { n: "Menorca", y: "2011 · 2015", lat: 39.95, lon: 4.05, dx: 14, dy: 6, a: "start" },
+    { n: "Paris", y: "2013", lat: 48.86, lon: 2.35, dx: 14, dy: 6, a: "start" },
+    { n: "Madeira", y: "2014", lat: 32.75, lon: -16.95, dx: 14, dy: 6, a: "start" },
+    { n: "London", y: "2015", lat: 51.51, lon: -0.13, dx: -14, dy: 6, a: "end" },
+    { n: "Bayonne", y: "2019", lat: 43.49, lon: -1.47, dx: -14, dy: 6, a: "end" }
+  ];
+  places.forEach(function (p) {
+    var x = px(p.lon), y = py(p.lat);
+    if (!p.home) el("circle", { cx: x, cy: y, r: 7, "class": "pin-ring" }, pins);
+    el("circle", { cx: x, cy: y, r: p.home ? 6 : 7, "class": p.home ? "home" : "pin" }, pins);
+    var t = el("text", { x: x + p.dx, y: y + p.dy, "text-anchor": p.a, "class": "lbl" }, pins);
+    t.textContent = p.n + (p.home ? " · home" : "");
+    if (p.y) { var t2 = el("text", { x: x + p.dx, y: y + p.dy + 18, "text-anchor": p.a, "class": "yr" }, pins); t2.textContent = p.y; }
+  });
+  var ix = W - 12, iy = py(36);
+  var ia = el("text", { x: ix, y: iy, "text-anchor": "end", "class": "lbl" }, pins); ia.textContent = "India →";
+  var ib = el("text", { x: ix, y: iy + 18, "text-anchor": "end", "class": "yr" }, pins); ib.textContent = "2012 · off the map";
+  function inRing(lon, lat, ring) {
+    var inside = false;
+    for (var i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      var xi = ring[i][0], yi = ring[i][1], xj = ring[j][0], yj = ring[j][1];
+      if (((yi > lat) !== (yj > lat)) && (lon < (xj - xi) * (lat - yi) / (yj - yi) + xi)) inside = !inside;
+    }
+    return inside;
+  }
+  fetch("https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/land-50m.json").then(function (r) { return r.json(); }).then(function (topo) {
+    if (!window.topojson) return;
+    var land = topojson.feature(topo, topo.objects.land);
+    var polys = [];
+    (land.geometry ? [land] : land.features).forEach(function (f) {
+      var g = f.geometry;
+      var list = g.type === "Polygon" ? [g.coordinates] : g.coordinates;
+      list.forEach(function (poly) {
+        var r = poly[0], minx = 999, maxx = -999, miny = 999, maxy = -999;
+        r.forEach(function (c) { if (c[0] < minx) minx = c[0]; if (c[0] > maxx) maxx = c[0]; if (c[1] < miny) miny = c[1]; if (c[1] > maxy) maxy = c[1]; });
+        if (maxx < WEST - 1 || minx > EAST + 1 || maxy < SOUTH - 1 || miny > NORTH + 1) return;
+        polys.push({ rings: poly, minx: minx, maxx: maxx, miny: miny, maxy: maxy });
+      });
+    });
+    var step = 0.6, frag = document.createDocumentFragment();
+    for (var lat = NORTH - step / 2; lat > SOUTH; lat -= step) {
+      for (var lon = WEST + step / 2; lon < EAST; lon += step) {
+        var on = false;
+        for (var i = 0; i < polys.length && !on; i++) {
+          var p = polys[i];
+          if (lon < p.minx || lon > p.maxx || lat < p.miny || lat > p.maxy) continue;
+          if (inRing(lon, lat, p.rings[0])) {
+            on = true;
+            for (var h = 1; h < p.rings.length; h++) if (inRing(lon, lat, p.rings[h])) on = false;
+          }
+        }
+        if (on) { var c = document.createElementNS(NS, "circle"); c.setAttribute("cx", px(lon).toFixed(1)); c.setAttribute("cy", py(lat).toFixed(1)); c.setAttribute("r", "2.6"); c.setAttribute("class", "land"); frag.appendChild(c); }
+      }
+    }
+    dots.appendChild(frag);
+  }).catch(function () {});
 }
 </script>
 </body>
