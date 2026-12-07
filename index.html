@@ -147,12 +147,12 @@ h2{font-size:clamp(26px,5vw,34px);margin:48px 0 6px;font-weight:800;letter-spaci
 .trips{margin-top:8px}
 .mapcard{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:10px;overflow:hidden}
 .mapcard svg{display:block;width:100%;height:auto}
-.land{fill:var(--line)}
+.land{fill:var(--mute);opacity:.32}
 .pin{fill:var(--hot)}
 .pin-ring{fill:none;stroke:var(--hot);stroke-width:2;opacity:.5;animation:ring 2.4s ease-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes ring{0%{transform:scale(1);opacity:.6}100%{transform:scale(2.6);opacity:0}}
 .home{fill:var(--ink)}
-.lbl{font:600 19px "DM Sans",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round}
+.lbl{font:600 19px "DM Sans",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
 .yr{font:600 15px "JetBrains Mono",monospace;fill:var(--hot)}
 .trip-list{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
 .trip-list li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:15px;line-height:1.35}
@@ -210,7 +210,7 @@ h2{font-size:clamp(26px,5vw,34px);margin:48px 0 6px;font-weight:800;letter-spaci
   var dots = el("g", {});
   var pins = el("g", {});
   var places = [
-    { n: "Lisbon", lat: 38.72, lon: -9.14, home: true, dx: -12, dy: 26, a: "end" },
+    { n: "Lisbon", lat: 38.72, lon: -9.14, home: true, dx: -14, dy: 6, a: "end" },
     { n: "Menorca", y: "2011 · 2015", lat: 39.95, lon: 4.05, dx: 14, dy: 6, a: "start" },
     { n: "Paris", y: "2013", lat: 48.86, lon: 2.35, dx: 14, dy: 6, a: "start" },
     { n: "Madeira", y: "2014", lat: 32.75, lon: -16.95, dx: 14, dy: 6, a: "start" },
@@ -250,7 +250,7 @@ h2{font-size:clamp(26px,5vw,34px);margin:48px 0 6px;font-weight:800;letter-spaci
         polys.push({ rings: poly, minx: minx, maxx: maxx, miny: miny, maxy: maxy });
       });
     });
-    var step = 0.6, frag = document.createDocumentFragment();
+    var step = 0.8, frag = document.createDocumentFragment();
     for (var lat = NORTH - step / 2; lat > SOUTH; lat -= step) {
       for (var lon = WEST + step / 2; lon < EAST; lon += step) {
         var on = false;
@@ -262,7 +262,7 @@ h2{font-size:clamp(26px,5vw,34px);margin:48px 0 6px;font-weight:800;letter-spaci
             for (var h = 1; h < p.rings.length; h++) if (inRing(lon, lat, p.rings[h])) on = false;
           }
         }
-        if (on) { var c = document.createElementNS(NS, "circle"); c.setAttribute("cx", px(lon).toFixed(1)); c.setAttribute("cy", py(lat).toFixed(1)); c.setAttribute("r", "2.6"); c.setAttribute("class", "land"); frag.appendChild(c); }
+        if (on) { var c = document.createElementNS(NS, "circle"); c.setAttribute("cx", px(lon).toFixed(1)); c.setAttribute("cy", py(lat).toFixed(1)); c.setAttribute("r", "3.1"); c.setAttribute("class", "land"); frag.appendChild(c); }
       }
     }
     dots.appendChild(frag);
