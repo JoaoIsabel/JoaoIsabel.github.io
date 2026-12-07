@@ -262,7 +262,7 @@ h2{font-size:clamp(26px,5vw,34px);margin:48px 0 6px;font-weight:800;letter-spaci
     var pl = document.createElement("span"); pl.className = "pl"; pl.textContent = trip.p.length ? trip.p.map(function (x) { return x[0]; }).join(", ") : "Several cities";
     b.appendChild(y); b.appendChild(t); if (trip.p.length > 1) b.appendChild(pl);
     if (trip.w) { var w = document.createElement("span"); w.className = "w"; w.textContent = trip.w; b.appendChild(w); }
-    b.addEventListener("click", function () { show(sel === ti ? -1 : ti); });
+    b.addEventListener("click", function () { var on = sel !== ti; show(on ? ti : -1); if (on) { var mc = svg.parentNode, rr = mc.getBoundingClientRect(); if (rr.top < 0 || rr.bottom > window.innerHeight) { var rm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; mc.scrollIntoView({ behavior: rm ? "auto" : "smooth", block: "center" }); } } });
     li.appendChild(b); list.appendChild(li); buttons.push(b);
   });
   show(-1);
