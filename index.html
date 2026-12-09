@@ -79,11 +79,14 @@ h2{font-size:clamp(26px,5vw,34px);margin:48px 0 6px;font-weight:800;letter-spaci
 .desc{margin:6px 0 0;font-size:15.5px}
 .pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--hot2);color:var(--hot);margin-left:4px;vertical-align:2px}
 .branch{margin:-4px 0 18px 44px;font-size:13px;color:var(--mute)}
+.c.edu::before{border-radius:5px;border-color:var(--ink);background:var(--bg)}
+.c.edu .card{border-style:dashed}
+.pill.edu{background:transparent;border:1px solid var(--line);color:var(--mute)}
 @media(max-width:480px){.c{padding-left:38px}.branch{margin-left:38px}}
 </style>
 <main class="wrap" id="log">
   <h2>git log --career</h2>
-  <p class="sub">Newest first. A long detour through data before landing on the front end.</p>
+  <p class="sub">Newest first. Jobs and the learning in between: a long detour through data before landing on the front end.</p>
   <ol class="log">
     <li class="c now"><div class="card">
       <div class="meta"><span class="hash mono">HEAD → main</span><span>Mar 2021 – present · <span id="wDur">5 yrs</span></span></div>
@@ -103,10 +106,10 @@ h2{font-size:clamp(26px,5vw,34px);margin:48px 0 6px;font-weight:800;letter-spaci
       <p class="desc">Built a front- and back-end digital schedule for customers to manage their bookings.</p>
     </div></li>
     <li class="c merge"><div class="card">
-      <div class="meta"><span class="hash mono">merge</span><span>career-switch → main</span></div>
-      <p class="role">Learned to code</p>
-      <div class="org">Wild Code School</div>
-      <p class="desc">The pivot. From reading the data to building the thing people use.</p>
+      <div class="meta"><span class="hash mono">merge</span><span>career-switch → main · 2020 – 2021</span></div>
+      <p class="role">Learned to code <span class="pill edu">education</span></p>
+      <div class="org">Wild Code School · Web Developer</div>
+      <p class="desc">HTML, CSS, JavaScript and React. The pivot: from reading the data to building the thing people use.</p>
     </div></li>
     <li class="branch mono">— branch: before-the-code —</li>
     <li class="c"><div class="card">
@@ -124,6 +127,10 @@ h2{font-size:clamp(26px,5vw,34px);margin:48px 0 6px;font-weight:800;letter-spaci
       <p class="role">Controller / Database Analyst</p>
       <div class="org">Neodent · Lisbon</div>
     </div></li>
+    <li class="c edu"><div class="card">
+      <div class="meta"><span class="hash mono">l34rn11</span><span>2011</span></div>
+      <p class="role">Inepi <span class="pill edu">education</span></p>
+    </div></li>
     <li class="c"><div class="card">
       <div class="meta"><span class="hash mono">c0ntr0l</span><span>Sep 2010 – Mar 2012 · 1 yr 7 mos</span></div>
       <p class="role">Controller</p>
@@ -139,6 +146,12 @@ h2{font-size:clamp(26px,5vw,34px);margin:48px 0 6px;font-weight:800;letter-spaci
       <p class="role">Commercial Back Office Support</p>
       <div class="org">The Nielsen Company (ACNielsen)</div>
       <p class="desc">Where it all started: data, data and more data.</p>
+    </div></li>
+    <li class="c edu"><div class="card">
+      <div class="meta"><span class="hash mono">root</span><span>2003 – 2010</span></div>
+      <p class="role">Business Administration and Management <span class="pill edu">education</span></p>
+      <div class="org">Instituto Superior de Gestão · Lisbon</div>
+      <p class="desc">Management studies, alongside the first jobs.</p>
     </div></li>
   </ol>
 </main>
